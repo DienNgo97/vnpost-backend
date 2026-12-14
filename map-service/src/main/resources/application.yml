@@ -21,9 +21,13 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: ${JPA_DDL_AUTO:update}
+      # Schema is owned by Flyway (db/migration); Hibernate only checks it.
+      ddl-auto: validate
     properties:
       hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
   data:
     redis:
       host: ${REDIS_HOST:localhost}
@@ -69,6 +73,23 @@ app:
     access-key: ${MINIO_ACCESS_KEY:}
     secret-key: ${MINIO_SECRET_KEY:}
     bucket: vnpost-media
+    url-ttl: 10m
+  auth:
+    otp-ttl: 5m
+    otp-max-attempts: 5
+    otp-max-sends: 3
+    otp-send-window: 15m
+    log-otp: false
+    mail-from: ${GMAIL_USERNAME:}
+  firebase:
+    # Service account JSON for Firebase Admin (phone sign-in, FCM). Keep the file outside git.
+    credentials-file: ${FIREBASE_CREDENTIALS_FILE:}
+  outbox:
+    # Turn on once moderation-service accepts cases (system 2).
+    publish-enabled: ${APP_OUTBOX_PUBLISH_ENABLED:false}
+    moderation-url: ${MODERATION_URL:http://localhost:8082}
+    internal-token: ${APP_INTERNAL_TOKEN:}
+    interval: 10s
 
 management:
   endpoints:

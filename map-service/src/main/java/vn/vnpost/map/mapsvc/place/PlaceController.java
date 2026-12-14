@@ -12,7 +12,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import vn.vnpost.map.common.web.NotFoundException;
+import vn.vnpost.map.mapsvc.media.Media;
+import vn.vnpost.map.mapsvc.media.MediaRepository;
+import vn.vnpost.map.mapsvc.review.ReviewRepository;
 import vn.vnpost.map.mapsvc.place.PlaceDtos.PlaceDetail;
 import vn.vnpost.map.mapsvc.place.PlaceDtos.PlaceMarker;
 
@@ -52,9 +57,15 @@ public class PlaceController {
     public static class PlaceQuery {
 
         private final PlaceRepository repository;
+        private final ReviewRepository reviews;
+        private final MediaRepository media;
+        private final ObjectMapper json;
 
-        public PlaceQuery(PlaceRepository repository) {
+        public PlaceQuery(PlaceRepository repository, ReviewRepository reviews, MediaRepository media, ObjectMapper json) {
             this.repository = repository;
+            this.reviews = reviews;
+            this.media = media;
+            this.json = json;
         }
 
         public List<PlaceMarker> inBox(double minLat, double minLng, double maxLat, double maxLng, int limit) {
@@ -64,9 +75,15 @@ public class PlaceController {
 
         @Cacheable(cacheNames = "place", key = "#publicId")
         public PlaceDetail detail(String publicId) {
-            return repository.findByPublicIdAndVisibility(publicId, Visibility.PUBLISHED)
-                    .map(PlaceDetail::of)
+            Place p = repository.findByPublicIdAndVisibility(publicId, Visibility.PUBLISHED)
                     .orElseThrow(() -> new NotFoundException("Place " + publicId + " not found"));
+            ReviewRepository.RatingSummary rating = reviews.summary(p.getId());
+            List<Long> photos = media.findByPlaceIdAndReviewIdIsNullAndSuggestionIdIsNullAndStatus(p.getId(), Media.Status.ATTACHED)
+                    .stream().map(Media::getId).toList();
+            return new PlaceDetail(p.getPublicId(), p.getName(), p.getCategory(), p.getPhone(), p.getWebsite(),
+                    p.getLat(), p.getLng(), p.getHouseNumber(), p.getStreet(), p.getWardName(),
+                    p.getProvinceCode(), p.getCountry(), p.getStatus(), OpeningHours.fromJson(json, p.getOpeningHours()),
+                    photos, Math.round(rating.getAverage() * 10) / 10.0, rating.getCount(), p.getUpdatedAt());
         }
     }
 }

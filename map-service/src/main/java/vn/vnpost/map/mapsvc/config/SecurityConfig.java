@@ -13,7 +13,7 @@ import org.springframework.security.oauth2.client.registration.ClientRegistratio
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
 import vn.vnpost.map.common.ratelimit.RateLimitFilter;
 import vn.vnpost.map.common.security.JwtAuthenticationFilter;
@@ -28,7 +28,7 @@ public class SecurityConfig {
     };
 
     /** Read-only endpoints open to guests. */
-    private static final String[] PUBLIC_GET = {"/api/places", "/api/places/**", "/api/search", "/api/provinces", "/api/provinces/**"};
+    private static final String[] PUBLIC_GET = {"/api/places", "/api/places/**", "/api/search", "/api/provinces", "/api/categories", "/api/media/*"};
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
@@ -44,13 +44,14 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> {
                     auth.requestMatchers(DOCS_AND_HEALTH).permitAll();
                     auth.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll();
+                    auth.requestMatchers(HttpMethod.POST, "/api/auth/**").permitAll();
                     if (PUBLIC_GET.length > 0) {
                         auth.requestMatchers(HttpMethod.GET, PUBLIC_GET).permitAll();
                     }
                     auth.anyRequest().authenticated();
                 })
                 .exceptionHandling(e -> e.defaultAuthenticationEntryPointFor(
-                        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED), new AntPathRequestMatcher("/api/**")))
+                        new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED), PathPatternRequestMatcher.withDefaults().matcher("/api/**")))
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(rateLimitFilter, JwtAuthenticationFilter.class);
 

@@ -6,3 +6,6 @@ logging:
 app:
   seed:
     enabled: true
+  auth:
+    # Without Gmail settings, write sign-in codes to the log so the flow can be tried.
+    log-otp: true

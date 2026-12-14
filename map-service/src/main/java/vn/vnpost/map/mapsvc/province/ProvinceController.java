@@ -24,7 +24,8 @@ public class ProvinceController {
         return query.all();
     }
 
-    public record ProvinceDto(String code, String name, boolean city, double centerLat, double centerLng) {
+    public record ProvinceDto(String code, String name, boolean city, double centerLat, double centerLng)
+            implements java.io.Serializable {
     }
 
     @Service

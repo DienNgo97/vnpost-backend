@@ -9,21 +9,18 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Index;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import vn.vnpost.map.mapsvc.search.TextNormalizer;
 
 @Entity
-@Table(name = "place", indexes = {
-        @Index(name = "ix_place_public_id", columnList = "public_id", unique = true),
-        @Index(name = "ix_place_lat_lng", columnList = "lat,lng"),
-        @Index(name = "ix_place_province", columnList = "province_code"),
-        @Index(name = "ix_place_name_norm", columnList = "name_normalized")
-})
+@Table(name = "place")
 public class Place {
 
     @Id
@@ -71,13 +68,22 @@ public class Place {
     @Column(nullable = false, length = 50)
     private String country = "Việt Nam";
 
+    /** JSON list of {day, open, close}; day 1 = Monday. */
+    @Column(name = "opening_hours", columnDefinition = "TEXT")
+    private String openingHours;
+
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false, length = 24)
     private PlaceStatus status = PlaceStatus.OPEN;
 
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false, length = 16)
     private Visibility visibility = Visibility.PENDING;
+
+    @Column(name = "created_by_user_id")
+    private Long createdByUserId;
 
     @Version
     private long version;
@@ -117,6 +123,10 @@ public class Place {
 
     public String getPublicId() {
         return publicId;
+    }
+
+    public void setPublicId(String publicId) {
+        this.publicId = publicId;
     }
 
     public String getName() {
@@ -191,6 +201,43 @@ public class Place {
 
     public void setVisibility(Visibility visibility) {
         this.visibility = visibility;
+    }
+
+    public String getOpeningHours() {
+        return openingHours;
+    }
+
+    public void setOpeningHours(String openingHours) {
+        this.openingHours = openingHours;
+    }
+
+    public Long getCreatedByUserId() {
+        return createdByUserId;
+    }
+
+    public void setCreatedByUserId(Long createdByUserId) {
+        this.createdByUserId = createdByUserId;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public void setLocation(double lat, double lng) {
+        this.lat = lat;
+        this.lng = lng;
+    }
+
+    public void setProvinceCode(String provinceCode) {
+        this.provinceCode = provinceCode;
+    }
+
+    public long getVersion() {
+        return version;
     }
 
     public Instant getUpdatedAt() {
