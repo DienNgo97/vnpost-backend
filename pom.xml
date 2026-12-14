@@ -34,6 +34,8 @@
         <resilience4j.version>2.4.0</resilience4j.version>
         <firebase-admin.version>9.12.0</firebase-admin.version>
         <poi.version>5.4.1</poi.version>
+        <!-- Only the four services are runnable; skip spring-boot:run on the parent and common. -->
+        <spring-boot.run.skip>true</spring-boot.run.skip>
     </properties>
 
     <dependencyManagement>

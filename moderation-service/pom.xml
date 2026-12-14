@@ -12,6 +12,10 @@
     <name>moderation-service</name>
     <description>System 2: moderation queues, peer review, QA, RES, metrics</description>
 
+    <properties>
+        <spring-boot.run.skip>false</spring-boot.run.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>vn.vnpost.map</groupId>

@@ -12,6 +12,10 @@
     <name>appeal-service</name>
     <description>System 3: appeals against QA verdicts</description>
 
+    <properties>
+        <spring-boot.run.skip>false</spring-boot.run.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>vn.vnpost.map</groupId>

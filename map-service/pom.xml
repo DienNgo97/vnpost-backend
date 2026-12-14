@@ -12,6 +12,10 @@
     <name>map-service</name>
     <description>System 1: Vietnam map, places, reviews, edit suggestions, user accounts</description>
 
+    <properties>
+        <spring-boot.run.skip>false</spring-boot.run.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>vn.vnpost.map</groupId>

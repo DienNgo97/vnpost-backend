@@ -12,6 +12,10 @@
     <name>admin-service</name>
     <description>System 4: management dashboard and Excel export</description>
 
+    <properties>
+        <spring-boot.run.skip>false</spring-boot.run.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>vn.vnpost.map</groupId>
