@@ -1,0 +1,6 @@
+# Like dev, but reached from outside through a tunnel (Flutter on a real phone, Google OAuth2 callback).
+# Set APP_CORS_ORIGINS and APP_PUBLIC_BASE_URL to the tunnel's https address.
+server:
+  forward-headers-strategy: framework
+app:
+  public-base-url: ${APP_PUBLIC_BASE_URL:}

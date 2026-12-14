@@ -1,0 +1,8 @@
+# Run from the IDE against the Docker Compose stack in vnpost-infra.
+# Secrets come from your shell or IDE run configuration (see vnpost-infra/.env.example).
+logging:
+  level:
+    vn.vnpost.map: DEBUG
+app:
+  seed:
+    enabled: true

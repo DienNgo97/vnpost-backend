@@ -1,0 +1,4 @@
+# Shared dev environment: full stack, Swagger on.
+logging:
+  level:
+    vn.vnpost.map: DEBUG

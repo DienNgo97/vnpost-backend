@@ -1,0 +1,9 @@
+# Shared dev environment: full stack, Swagger on.
+logging:
+  level:
+    vn.vnpost.map: DEBUG
+app:
+  seed:
+    enabled: true
+  search:
+    enabled: ${APP_SEARCH_ENABLED:true}

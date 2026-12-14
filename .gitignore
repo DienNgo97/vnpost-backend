@@ -1,0 +1,14 @@
+target/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+application-secrets.yml
+*-firebase-adminsdk-*.json
+service-account*.json
+*.pem
+*.key
